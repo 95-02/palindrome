@@ -1,34 +1,24 @@
-public class PalindromeCheckerApp {
+public class palindromeCheckerApp {
 
-    // Public method exposed to outside
-    public boolean checkPalindrome(String input) {
+    public static void main(String[] args) {
 
-        // Normalize string
-        String normalized = normalize(input);
+        String input = "A man a plan a canal Panama";
 
-        // Apply recursive logic
-        return isPalindrome(normalized, 0, normalized.length() - 1);
-    }
 
-    // Private helper method for normalization
-    private String normalize(String input) {
-        return input
-                .toLowerCase()
-                .replaceAll("[^a-z0-9]", "");
-    }
+        PalindromeStrategy strategy = new StackStrategy();
+        // PalindromeStrategy strategy = new DequeStrategy();
 
-    // Private recursive method
-    private boolean isPalindrome(String str, int start, int end) {
+        PalindromeChecker checker = new PalindromeChecker(strategy);
 
-        // Base condition
-        if (start >= end)
-            return true;
+        boolean result = checker.checkPalindrome(input);
 
-        // Character mismatch
-        if (str.charAt(start) != str.charAt(end))
-            return false;
+        System.out.println(result ? "Palindrome" : "Not Palindrome");
 
-        // Recursive call
-        return isPalindrome(str, start + 1, end - 1);
+        // Switch strategy at runtime
+        checker.setStrategy(new DequeStrategy());
+        result = checker.checkPalindrome(input);
+
+        System.out.println("Using DequeStrategy: " +
+                (result ? "Palindrome" : "Not Palindrome"));
     }
 }
