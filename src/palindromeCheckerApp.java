@@ -1,21 +1,20 @@
-import java.sql.SQLOutput;
-
-public class palindromeCheckerApp {
-    public static void main(String[] args) {
-        String input="madam";
-        for(int i=0;i<input.length()/2;i++){
-            if(input.charAt(i)!=input.charAt(input.length()-1-i)){
-                System.out.println(input+"is not palindrome.");
-                return;
-            }
+import java.util.Scanner;
+public class palindromecheckerapp{
+    public static void main(String[] args){
+        Scanner input = new Scanner(System.in);
+        System.out.println("Enter a string");
+        String str = input.nextLine();
+        int size = str.length()-1;
+        String reversed = "";
+        for ( int i =size;i>=0;i--){
+            reversed+= str.charAt(i);
         }
-        System.out.println(input+"is a plaindrome.");
+
+        if(str.equals(reversed)){
+            System.out.println("it is a palindrome");
+        }
+        else{
+            System.out.println("it is not a palindrome");
+        }
     }
 }
-
-
-
-
-
-
-
